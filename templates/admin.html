@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Admin Panel — Rohini College</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#132a4c; --navy-2:#1f3d66; --gold:#a9822f; --gold-soft:#f4ead3;
+    --bg:#eef1f5; --panel:#ffffff; --ink:#1b2430; --muted:#647085; --border:#dbe1e9;
+    --danger:#b3261e; --danger-bg:#fbeaea;
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; background:var(--bg); color:var(--ink); font-family:"Inter", Arial, sans-serif; }
+
+  .portal-bar{
+    background:var(--navy); color:#f4f6fa; border-bottom:3px solid var(--gold);
+    padding:14px 28px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .portal-brand{ display:flex; align-items:center; gap:14px; }
+  .crest{
+    width:38px; height:38px; border-radius:50%; border:1.5px solid var(--gold); color:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:"Source Serif 4", serif; font-weight:700; font-size:14px;
+  }
+  .portal-brand .college{ font-family:"Source Serif 4", serif; font-weight:600; font-size:16px; }
+  .portal-brand .dept{ font-size:11px; color:#c9d3e2; letter-spacing:0.5px; text-transform:uppercase; }
+  .logout{
+    background:transparent; border:1px solid var(--gold); color:var(--gold-soft);
+    padding:7px 14px; border-radius:4px; font-size:12.5px; font-weight:600; cursor:pointer;
+    text-decoration:none;
+  }
+  .logout:hover{ background:var(--gold); color:var(--navy); }
+
+  .wrap{ max-width:920px; margin:0 auto; padding:28px 24px 60px; }
+  .panel{
+    background:var(--panel); border:1px solid var(--border); border-radius:6px;
+    box-shadow:0 1px 2px rgba(19,42,76,0.05); padding:22px 24px; margin-bottom:22px;
+  }
+  h2{ font-family:"Source Serif 4", serif; font-size:18px; margin:0 0 4px; }
+  .count{ font-size:12.5px; color:var(--muted); margin-bottom:18px; }
+
+  label{ display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); font-weight:600; margin-bottom:6px; }
+  input[type=text], textarea{
+    width:100%; padding:9px 11px; border:1px solid var(--border); border-radius:4px;
+    font-size:13.5px; font-family:inherit; outline:none; margin-bottom:12px; resize:vertical;
+  }
+  input[type=text]:focus, textarea:focus{ border-color:var(--navy-2); }
+  .add-form{ display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end; }
+  @media (max-width:700px){ .add-form{ grid-template-columns:1fr; } }
+  button.primary{
+    padding:9px 18px; border:none; border-radius:4px; background:var(--navy); color:#fff;
+    font-size:13px; font-weight:600; cursor:pointer; height:fit-content;
+  }
+  button.primary:hover{ background:var(--navy-2); }
+
+  table{ width:100%; border-collapse:collapse; }
+  th{
+    text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:0.5px;
+    color:var(--muted); border-bottom:1px solid var(--border); padding:8px 10px; font-weight:600;
+  }
+  td{ padding:10px; border-bottom:1px solid var(--border); vertical-align:top; font-size:13.5px; }
+  td.q{ width:32%; font-weight:600; }
+  td.a{ width:48%; color:var(--muted); }
+  td.actions{ white-space:nowrap; width:1%; }
+  .row-edit{ display:none; }
+  .row-edit.open{ display:table-row; }
+  .row-view.hidden{ display:none; }
+
+  .icon-btn{
+    border:1px solid var(--border); background:var(--panel); border-radius:4px;
+    padding:6px 10px; font-size:12px; cursor:pointer; margin-right:6px; color:var(--ink);
+  }
+  .icon-btn:hover{ background:var(--gold-soft); border-color:var(--gold); }
+  .icon-btn.danger:hover{ background:var(--danger-bg); border-color:var(--danger); color:var(--danger); }
+
+  .edit-actions{ display:flex; gap:8px; margin-top:4px; }
+</style>
+</head>
+<body>
+  <div class="portal-bar">
+    <div class="portal-brand">
+      <div class="crest">RC</div>
+      <div>
+        <div class="college">Rohini College</div>
+        <div class="dept">Admin Panel — Knowledge Base</div>
+      </div>
+    </div>
+    <a class="logout" href="{{ url_for('admin_logout') }}">Log Out</a>
+  </div>
+
+  <div class="wrap">
+    <div class="panel">
+      <h2>Add a new entry</h2>
+      <div class="count">Changes appear immediately in the chatbot.</div>
+      <form class="add-form" method="post" action="{{ url_for('admin_add') }}">
+        <div>
+          <label for="new-q">Question</label>
+          <input type="text" id="new-q" name="question" placeholder="e.g. What is the hostel fee?" required>
+        </div>
+        <div>
+          <label for="new-a">Answer</label>
+          <input type="text" id="new-a" name="answer" placeholder="e.g. The hostel fee is ₹..." required>
+        </div>
+        <button class="primary" type="submit">Add Entry</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Knowledge base</h2>
+      <div class="count">{{ count }} entries</div>
+      <table>
+        <thead>
+          <tr><th>Question</th><th>Answer</th><th></th></tr>
+        </thead>
+        <tbody>
+          {% for r in rows %}
+          <tr class="row-view" id="view-{{ r.id }}">
+            <td class="q">{{ r.question }}</td>
+            <td class="a">{{ r.answer }}</td>
+            <td class="actions">
+              <button type="button" class="icon-btn" onclick="toggleEdit({{ r.id }})">Edit</button>
+              <form style="display:inline" method="post" action="{{ url_for('admin_delete', row_id=r.id) }}" onsubmit="return confirm('Delete this entry?');">
+                <button type="submit" class="icon-btn danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+          <tr class="row-edit" id="edit-{{ r.id }}">
+            <td colspan="3">
+              <form method="post" action="{{ url_for('admin_edit', row_id=r.id) }}">
+                <label>Question</label>
+                <input type="text" name="question" value="{{ r.question }}" required>
+                <label>Answer</label>
+                <textarea name="answer" rows="2" required>{{ r.answer }}</textarea>
+                <div class="edit-actions">
+                  <button class="primary" type="submit">Save Changes</button>
+                  <button class="icon-btn" type="button" onclick="toggleEdit({{ r.id }})">Cancel</button>
+                </div>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+<script>
+  function toggleEdit(id){
+    document.getElementById("view-" + id).classList.toggle("hidden");
+    document.getElementById("edit-" + id).classList.toggle("open");
+  }
+</script>
+</body>
+</html>
