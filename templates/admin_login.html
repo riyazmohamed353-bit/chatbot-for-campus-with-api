@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Admin Login — Rohini College</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#132a4c; --gold:#a9822f; --bg:#eef1f5; --panel:#ffffff;
+    --ink:#1b2430; --muted:#647085; --border:#dbe1e9; --error:#b3261e;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; min-height:100vh; background:var(--bg); color:var(--ink);
+    font-family:"Inter", Arial, sans-serif;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .card{
+    width:360px; max-width:90vw; background:var(--panel); border:1px solid var(--border);
+    border-radius:6px; padding:32px 30px; box-shadow:0 4px 18px rgba(19,42,76,0.08);
+  }
+  .crest{
+    width:48px; height:48px; border-radius:50%; border:1.5px solid var(--gold); color:var(--gold);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 16px;
+    font-family:"Source Serif 4", serif; font-weight:700; font-size:17px;
+  }
+  h1{
+    font-family:"Source Serif 4", serif; font-size:19px; text-align:center; margin:0 0 4px;
+  }
+  .sub{ text-align:center; font-size:12.5px; color:var(--muted); margin-bottom:24px; }
+  label{ display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); font-weight:600; margin-bottom:6px; }
+  input{
+    width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:4px;
+    font-size:14px; margin-bottom:16px; outline:none;
+  }
+  input:focus{ border-color:var(--navy); }
+  button{
+    width:100%; padding:11px; border:none; border-radius:4px; background:var(--navy);
+    color:#fff; font-size:13.5px; font-weight:600; cursor:pointer;
+  }
+  button:hover{ background:#1f3d66; }
+  .error{
+    background:#fbeaea; color:var(--error); border:1px solid #f0c9c6; border-radius:4px;
+    padding:9px 12px; font-size:12.5px; margin-bottom:16px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="crest">RC</div>
+    <h1>Administration Panel</h1>
+    <div class="sub">Rohini College Student Help Desk</div>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="post">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" autofocus required>
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+      <button type="submit">Sign In</button>
+    </form>
+  </div>
+</body>
+</html>
